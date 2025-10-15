@@ -32,9 +32,14 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
-        self.boy.dir=2 #속도 증가
-        self.boy.wait_start_time = get_time()
+        #속도 증가
+        if self.boy.face_dir == 1 :
+            self.boy.dir = 2
+        elif self.boy.face_dir == -1 :
+            self.boy.dir = -2
 
+
+        self.boy.wait_start_time = get_time()
 
         if right_down(e) or left_up(e):
             self.boy.dir = self.boy.face_dir = 1
