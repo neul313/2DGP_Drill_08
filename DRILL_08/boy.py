@@ -32,10 +32,15 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
+        self.boy.dir=2 #속도 증가
+        self.boy.wait_start_time = get_time()
+
+
         if right_down(e) or left_up(e):
             self.boy.dir = self.boy.face_dir = 1
         elif left_down(e) or right_up(e):
             self.boy.dir = self.boy.face_dir = -1
+
 
     def exit(self, e):
         pass
@@ -43,12 +48,14 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 5
+        if get_time() - self.boy.wait_start_time > 5.0:
+            self.boy.state_machine.handle_state_event(('TIME_OUT',None))
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y, 100, 100)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y, 200, 200)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y, 100, 100)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y, 200, 200)
 
 
 class Run:
