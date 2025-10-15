@@ -1,8 +1,11 @@
+from os import get_handle_inheritable
+
 from pico2d import *
 import random
 
-
 # Game object class here
+def get_handle_event():
+    pass
 
 class Grass:
     def __init__(self):
@@ -16,10 +19,13 @@ class Grass:
 
 
 class Boy:
+    image = None #클래스 변수 None = NULl이라고 보면 된다.
+
     def __init__(self):
         self.x, self.y = random.randint(0, 800), 90
         self.frame = random.randint(0, 7)
-        self.image = load_image('run_animation.png')
+        if Boy.image == None:
+            Boy.image = load_image('run_animation.png')
 
     def update(self):
         self.frame = (self.frame + 1) % 8
@@ -47,7 +53,7 @@ def reset_world():
     grass = Grass()
     world.append(grass)
 
-    team = [Boy() for i in range(10)]
+    team = [Boy() for i in range(10000)]
     world += team
 
 
