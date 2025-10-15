@@ -38,14 +38,7 @@ class AutoRun:
         elif self.boy.face_dir == -1 :
             self.boy.dir = -2
 
-
         self.boy.wait_start_time = get_time()
-
-        if right_down(e) or left_up(e):
-            self.boy.dir = self.boy.face_dir = 1
-        elif left_down(e) or right_up(e):
-            self.boy.dir = self.boy.face_dir = -1
-
 
     def exit(self, e):
         pass
@@ -160,7 +153,7 @@ class Boy:
                 self.SLEEP : {space_down : self.IDLE},
                 self.IDLE : {time_out: self.SLEEP, right_up: self.RUN, right_down : self.RUN, left_up: self.RUN, left_down : self.RUN, a_down : self.AUTORUN},
                 self.RUN : {right_down: self.IDLE, right_up: self.IDLE, left_down: self.IDLE,left_up:self.IDLE},
-                self.AUTORUN : {time_out : self.IDLE, a_up: self.IDLE, a_down: self.IDLE}
+                self.AUTORUN : {time_out : self.IDLE}
 
 
             })
