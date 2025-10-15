@@ -81,6 +81,11 @@ class Run:
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 5
 
+        if self.boy.x > 760:
+            self.boy.x = 760
+        elif self.boy.x < 40:
+            self.boy.x = 40
+
     def draw(self):
         if self.boy.face_dir == 1: # right
             self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x , self.boy.y ,100,100)
